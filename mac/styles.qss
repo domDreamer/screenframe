@@ -1,0 +1,129 @@
+/* 取景框 v2.5 · 统一浅色 UI
+   所有控件共用四个令牌：白底 / #DDE3EA 描边 / 8px 圆角 / 12px #344054 文字。
+   开关、按钮、输入框、滑块只是同一种语言的不同形态，不再各画各的。 */
+
+QWidget {
+    font-family: "PingFang SC", "Helvetica Neue";
+}
+
+#Root {
+    background: #FFFFFF;
+    border: 1px solid #E6EBF2;
+    border-radius: 10px;
+}
+#MenuRoot {
+    background: #FFFFFF;
+    border: 1px solid #E6EBF2;
+    border-radius: 10px;
+}
+#Card { background: #F8FAFC; border: 1px solid #EEF2F6; border-radius: 9px; }
+#Content { background: transparent; }
+#Foot {
+    background: #FFFFFF;
+    border-top: 1px solid #EEF2F6;
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+/* ---- 文字：只有四种口径，全页统一 ---- */
+#Title { font-size: 15px; font-weight: 700; color: #101828; }
+#SubTitle { font-size: 11px; color: #98A2B3; }
+#CardTitle { font-size: 12px; font-weight: 700; color: #344054; }
+#Field { font-size: 12px; color: #344054; }
+#Hint { font-size: 11px; color: #98A2B3; }
+#ValueBox {
+    background: #FFFFFF;
+    border: 1px solid #DDE3EA;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344054;
+}
+#MenuTitle { font-size: 12px; font-weight: 700; color: #101828; }
+#MenuStatus { font-size: 10px; color: #98A2B3; }
+#MenuKey { font-size: 10px; color: #98A2B3; }
+#Sep, #MenuSep { background: #F0F3F7; }
+
+/* ---- 按钮：同一套圆角/描边/字号，只区分主次 ---- */
+QPushButton#Primary {
+    background: #16A34A; color: #FFFFFF; border: 1px solid #16A34A;
+    border-radius: 8px; padding: 8px 18px;
+    font-size: 12px; font-weight: 700;
+}
+QPushButton#Primary:hover { background: #15803D; border-color: #15803D; }
+QPushButton#Primary:pressed { background: #166534; border-color: #166534; }
+
+QPushButton#Ghost {
+    background: #FFFFFF; color: #344054; border: 1px solid #DDE3EA;
+    border-radius: 8px; padding: 8px 15px;
+    font-size: 12px; font-weight: 500;
+}
+QPushButton#Ghost:hover { background: #F2F4F7; border-color: #C3CCD8; }
+QPushButton#Ghost:pressed { background: #E9EDF3; }
+
+QPushButton#WinBtn, QPushButton#WinBtnClose {
+    background: transparent; border: none; border-radius: 8px;
+    color: #667085; font-size: 14px; font-weight: 600;
+}
+QPushButton#WinBtn:hover { background: #F2F4F7; color: #101828; }
+QPushButton#WinBtnClose:hover { background: #FEE4E2; color: #D92D20; }
+
+QPushButton#MenuItem, QPushButton#MenuDanger {
+    background: transparent; border: none; border-radius: 8px;
+    text-align: left; padding: 9px 10px;
+    font-size: 12px; color: #344054;
+}
+QPushButton#MenuItem:hover { background: #F0FDF4; color: #15803D; }
+QPushButton#MenuDanger:hover { background: #FEF3F2; color: #D92D20; }
+
+/* ---- 工具按钮：九宫格、步长、托盘粗细、颜色，全部同款 ---- */
+QToolButton#Segment, QToolButton#Handle, QToolButton#Swatch {
+    background: #FFFFFF; color: #667085;
+    border: 1px solid #DDE3EA; border-radius: 8px;
+    font-size: 12px;
+}
+QToolButton#Segment:hover, QToolButton#Handle:hover, QToolButton#Swatch:hover {
+    border-color: #16A34A; color: #15803D; background: #F0FDF4;
+}
+QToolButton#Segment:checked, QToolButton#Handle:checked {
+    background: #16A34A; color: #FFFFFF; border-color: #16A34A;
+    font-weight: 700;
+}
+QToolButton#Swatch:checked { border: 2px solid #16A34A; background: #ECFDF3; padding: 0px; }
+
+/* ---- 输入：SpinBox / ComboBox / 文本框同一个盒子 ---- */
+QSpinBox, QComboBox, QLineEdit {
+    background: #FFFFFF; border: 1px solid #DDE3EA; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; color: #344054;
+    selection-background-color: #BBF7D0; selection-color: #14532D;
+}
+QSpinBox:focus, QComboBox:focus, QLineEdit:focus { border-color: #16A34A; }
+QSpinBox::up-button, QSpinBox::down-button { width: 16px; border: none; background: transparent; }
+QComboBox::drop-down { border: none; width: 18px; }
+QComboBox QAbstractItemView {
+    background: #FFFFFF; border: 1px solid #DDE3EA; border-radius: 8px;
+    selection-background-color: #DCFCE7; color: #344054; padding: 4px;
+}
+
+/* ---- 滑块：与开关同色系，滑块与输入框一样是白底绿边 ---- */
+QSlider::groove:horizontal { height: 6px; background: #E4E9F0; border-radius: 3px; }
+QSlider::sub-page:horizontal { background: #16A34A; border-radius: 3px; }
+QSlider::handle:horizontal {
+    width: 16px; height: 16px; margin: -5px 0;
+    background: #FFFFFF; border: 2px solid #16A34A; border-radius: 8px;
+}
+QSlider::handle:horizontal:hover { border-color: #15803D; background: #F0FDF4; }
+
+QCheckBox { font-size: 12px; color: #344054; spacing: 9px; }
+QCheckBox::indicator {
+    width: 17px; height: 17px; border-radius: 5px;
+    border: 1px solid #CFD8E3; background: #FFFFFF;
+}
+QCheckBox::indicator:hover { border-color: #16A34A; }
+QCheckBox::indicator:checked { background: #16A34A; border-color: #16A34A; }
+
+QScrollArea { background: transparent; border: none; }
+QScrollBar:vertical { background: transparent; width: 9px; margin: 0; }
+QScrollBar::handle:vertical { background: #C3CCD8; border-radius: 4px; min-height: 36px; }
+QScrollBar::handle:vertical:hover { background: #9FAAB9; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }

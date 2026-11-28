@@ -1,0 +1,70 @@
+取景框 v3.2 · macOS（Apple Silicon）版
+======================================
+
+【重要说明：防采集】
+Apple 目前没有公开 API 可以阻止窗口被截屏/录屏采集。
+本版已尽力设置窗口遗留属性 sharingType=none，但它不能保证现代截屏路径
+（包括直播伴侣等软件）抓不到边框。程序设置页会明确提示这一点。
+Apple DTS 已在开发者论坛明确答复：当前没有公开 API 可阻止窗口被采集；
+ScreenCaptureKit 的排除项由「采集方」在自己的 filter 里设置，被采集窗口无法强制自己消失。
+可以实测确认：① 直播伴侣预览（最权威）；② QuickTime 录屏；③ OBS 采集整屏。
+如果预览里能看到边框，请改用副屏方案（把取景框放到直播伴侣未采集的那块屏幕）。
+Windows 版的 WDA_EXCLUDEFROMCAPTURE 是 Windows 专有能力，macOS 无法等效实现。
+
+【适用】
+· Apple Silicon（M1/M2/M3/M4 等）Mac
+· 已在 M2 / macOS 27.2.1 实测；建议 macOS 12 及以上
+· 本包是 arm64 架构，不能用于 Intel Mac
+
+【安装】
+1. 解压 取景框_Mac_arm64_v3.2.zip。
+2. 把「取景框.app」拖到「应用程序」文件夹。
+3. 首次打开：在访达中右键 App → 打开；若仍被拦截，可执行：
+   xattr -cr /Applications/取景框.app
+   本程序做了本机临时签名，但没有 Apple Developer 公证，因此会有此提示。
+4. 启动后只在菜单栏显示图标，不显示 Dock 图标。
+
+【操作】
+· 菜单栏图标：左键、右键都会弹出系统原生 NSMenu（Mac 标准行为）
+· 未锁定时在取景框内右键：弹出同一个原生菜单，带系统磨砂/阴影
+· 切换到其他 App 时取景框不会消失（已修复 macOS 工具窗口默认隐藏行为）
+· 快捷键 Ctrl + Option + G：显示 / 隐藏
+  （按真实物理位置：Ctrl + Option，即 Windows 键盘 Alt 所在的那个位置）
+· 未锁定：框内任意位置直接拖动整体移动；边/角拖动改大小；可连续拖动
+· 鼠标悬停边/角：显示操作提示
+· 方向键微调：先点边或角，按 ↑ ↓ ← →；按住 Shift 为 10 倍步长
+· 锁定：窗口鼠标穿透，不响应点击；框内坐标信息隐藏
+
+【Mac 原生适配（v3.2）】
+· 菜单栏用原生 NSStatusItem + NSMenu，保留彩色图标；左右键都弹系统原生菜单
+· 光标用 AppKit 原生样式：边=左右/上下双箭头，角=45° 双箭头，
+  框内移动=抓取手势（拖动中变握拳），不再用 Qt 在 Mac 上不一致的样式
+· 窗口设为「失活不隐藏 + 可跨桌面 + 浮动层级」，点其他 App 框仍在
+· 快捷键 Ctrl + Option + G 用 Carbon 热键，不需要辅助功能授权
+
+【版本修复记录】
+· v3.0：菜单「退出」可正常退出；边/角命中区放大到与可见折角线一致；
+  单击只选中，几像素抖动不再误改尺寸；菜单栏图标恢复彩色图案。
+· v3.1：状态栏与框内右键都改用 macOS 原生 NSMenu（同「卷心菜多屏控」），
+  左右键同弹、系统自动定位/阴影/磨砂；不再使用自绘 Qt 菜单。
+· v3.2：边框颜色可自选、启动默认显示边框；打开设置页时 Dock 显示图标、关闭后消失；
+  修复多屏下设置面板/右键菜单定位、打开设置页焦点不切换的问题；文案中性化。
+
+【UI】
+与 Windows v3.2 保持同一套白底圆角卡片、灰色文字、无阴影菜单样式。
+字体使用 macOS 系统自带的苹方（PingFang SC），比 Windows 版更贴合系统。
+
+【设置页】
+点菜单栏图标 → 打开设置：
+显示、锁定、填充透明度、四角标记、粗细、颜色、位置尺寸、键盘微调、
+开机自启、防采集说明。
+
+【配置与自启】
+· 配置：~/Library/Application Support/ScreenFrame/config.json
+· 开机自启用 launchd：~/Library/LaunchAgents/com.screenframe.mac.plist
+· 日志：~/Library/Application Support/ScreenFrame/error.log
+
+【卸载】
+1. 菜单栏右键 → 退出。
+2. 删除 /Applications/取景框.app。
+3. 如启用过开机自启，删除 ~/Library/LaunchAgents/com.screenframe.mac.plist。
